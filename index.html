@@ -18,7 +18,7 @@
         <div id="camera-panel" role="tabpanel" aria-labelledby="camera-tab">
           <div class="viewfinder"><video id="video" playsinline muted aria-label="카메라 미리보기"></video><div id="camera-placeholder"><div class="camera-symbol">◎</div><h2>QR 코드를 프레임에 맞춰주세요</h2><p>카메라를 시작하면 자동으로 인식합니다</p></div><div class="scan-frame"><span></span><span></span><span></span><span></span></div><div class="viewfinder-label"><i></i><span id="camera-status">카메라 대기 중</span></div></div>
           <div class="camera-actions"><button class="primary" id="start-camera">◎ 카메라 시작</button><button class="secondary" id="switch-camera" hidden>↻ 카메라 전환</button></div>
-          <p class="hint">카메라 접근 권한을 허용해주세요. 모바일에서는 후면 카메라를 사용합니다.</p>
+          <p class="hint">한 번 시작하면 계속 인식합니다. 화면을 벗어나면 일시 중지하고 돌아오면 다시 시작합니다.</p>
         </div>
         <div id="upload-panel" role="tabpanel" aria-labelledby="upload-tab" hidden><label class="dropzone" id="dropzone" for="file-input"><span class="upload-symbol">↥</span><h2>QR 코드 이미지를 올려주세요</h2><p>클릭해서 선택하거나 여기에 끌어놓으세요</p><span class="file-types">PNG, JPG, WEBP · 최대 20MB</span><span class="secondary">이미지 선택</span><input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" /></label><p class="hint">스크린샷도 좋아요. 이미지는 서버에 업로드되지 않습니다.</p></div>
         <div id="message" role="status" aria-live="polite" hidden></div>

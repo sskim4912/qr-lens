@@ -14,6 +14,9 @@ let frame = 0;
 let lastScan = 0;
 let lastResult = '';
 let uploadGeneration = 0;
+let lastCameraCode = null;
+let lastCameraSeen = -Infinity;
+let resumeOnVisible = false;
 
 function message(text, error = false) {
   $('message').textContent = text;
@@ -22,12 +25,15 @@ function message(text, error = false) {
 }
 
 function stopCamera() {
+  resumeOnVisible = false;
   generation++;
   running = false;
   starting = false;
   cancelAnimationFrame(frame);
   stream?.getTracks().forEach((track) => track.stop());
   stream = null;
+  lastCameraCode = null;
+  lastCameraSeen = -Infinity;
   video.srcObject = null;
   $('camera-placeholder').hidden = false;
   $('start-camera').disabled = false;
@@ -67,10 +73,12 @@ function scan(time) {
     lastScan = time;
     const result = decode(video, video.videoWidth, video.videoHeight);
     if (result) {
-      showResult(result.data);
-      stopCamera();
-      message('QR 코드를 인식했어요. 결과를 확인해주세요.');
-      return;
+      if (result.data !== lastCameraCode || time - lastCameraSeen > 1000) {
+        showResult(result.data);
+        message('QR 코드를 인식했어요. 카메라는 계속 스캔 중입니다. 다음 코드를 비춰주세요.');
+      }
+      lastCameraCode = result.data;
+      lastCameraSeen = time;
     }
   }
   frame = requestAnimationFrame(scan);
@@ -101,7 +109,7 @@ async function startCamera() {
     $('start-camera').disabled = false;
     $('start-camera').textContent = '■ 카메라 중지';
     $('switch-camera').hidden = false;
-    $('camera-status').textContent = 'QR 코드 찾는 중';
+    $('camera-status').textContent = '연속 인식 중';
     frame = requestAnimationFrame(scan);
   } catch (error) {
     if (ticket !== generation) return;
@@ -170,5 +178,16 @@ $('copy-result').addEventListener('click', async () => {
   catch { message('자동 복사를 사용할 수 없어요. 결과 텍스트를 선택해 복사해주세요.', true); }
 });
 $('reset-result').addEventListener('click', () => { lastResult = ''; $('result-text').textContent = ''; $('open-link').removeAttribute('href'); $('filled-result').hidden = true; $('empty-result').hidden = false; $('result-badge').textContent = 'READY'; message(''); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopCamera(); });
+$('reset-result').addEventListener('click', () => { lastCameraCode = null; lastCameraSeen = -Infinity; });
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    const shouldResume = running || starting || resumeOnVisible;
+    stopCamera();
+    resumeOnVisible = shouldResume;
+  } else if (resumeOnVisible && !$('camera-panel').hidden) {
+    resumeOnVisible = false;
+    startCamera();
+  }
+});
 window.addEventListener('pagehide', stopCamera);
