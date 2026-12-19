@@ -1,6 +1,7 @@
 node_modules/
 .npm-cache/
 dist/
+qr-lens-deploy.zip
 .wrangler/
 .env*
 test-results/

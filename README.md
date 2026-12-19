@@ -1,5 +1,11 @@
 # QR Lens
 
+서비스: https://muddy-limit-d960.sskim4912.workers.dev/
+
+GitHub: https://github.com/sskim4912/qr-lens
+
+Cloudflare Workers 대시보드에서 `dist` 폴더를 직접 업로드하여 배포했습니다. 공개 주소에서 브라우저 QR 인식 테스트를 통과했고 HTML, JavaScript, CSS, 아이콘이 로컬 빌드와 일치함을 확인했습니다. 현재 GitHub와 Cloudflare의 자동 배포 연결은 설정되지 않았습니다. 아래 수동 배포 워크플로를 사용하려면 저장소에 Cloudflare secrets를 추가해야 합니다.
+
 한국어 QR 코드 인식 웹앱. 카메라 실시간 스캔, 이미지 선택·드래그, 결과 복사와 HTTP(S) 링크 열기를 지원합니다. 이미지와 결과는 브라우저 메모리에서만 처리하며 서버 전송이나 영구 저장을 하지 않습니다.
 
 ## 로컬 실행
